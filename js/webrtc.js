@@ -53,7 +53,7 @@ export class PeerNetwork{
   }
   async #hostOffer(msg){
     const guestId=msg.src,payload=msg.payload;if(!guestId||!payload?.sdp||this.peers.has(guestId))return;
-    if(this.peers.size>=5){this.#signal(this.hostSocket,{type:'REJECT',dst:guestId,payload:{}});return}
+    if(this.peers.size>=9){this.#signal(this.hostSocket,{type:'REJECT',dst:guestId,payload:{}});return}
     const pc=this.#makePc(),item={id:guestId,pc,channel:null,state:'connecting',pending:this.pending.filter(c=>c.src===guestId).map(c=>c.candidate)};this.pending=this.pending.filter(c=>c.src!==guestId);this.peers.set(guestId,item);this.onPeerChange?.(this.peers);
     pc.ondatachannel=e=>{item.channel=e.channel;this.#hostChannel(item)};
     pc.onicecandidate=e=>{if(e.candidate)this.#signal(this.hostSocket,{type:'CANDIDATE',dst:guestId,payload:{candidate:e.candidate,type:'data',connectionId:payload.connectionId}})};

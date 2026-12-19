@@ -1,0 +1,11 @@
+#limit-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+#limit-options button{min-height:40px}
+.role-actions{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.role-actions .button{min-width:150px}
+.role-actions .waiting-box{width:min(280px,100%);margin:0;text-align:center}
+.role-screen{text-align:center}
+.role-screen>.eyebrow{justify-content:center}
+.end-game-button{border:2px solid #3b2434;border-radius:9px;background:#ff9aab;color:#2b1721;box-shadow:2px 2px 0 #3b2434;padding:5px 9px;font:1000 9px var(--font);cursor:pointer}
+.end-game-button[hidden]{display:none!important}
+.game-top{gap:7px}
+@media(max-width:420px){.end-game-button{padding:4px 6px;font-size:8px}.room-mini{font-size:7px;padding:4px 5px}.timer-chip{padding:4px 5px}}

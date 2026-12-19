@@ -4,24 +4,25 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff4c5">
-  <meta name="description" content="Find the sneaky player. A quick, text-only party game for 3 to 6 friends.">
+  <meta name="description" content="Find the sneaky player. A quick, text-only party game for 3 to 10 friends.">
   <title>IMPOSTER! A comic party game</title>
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/comic.css">
+  <link rel="stylesheet" href="css/game-layout.css">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Imposter home"><span class="brand-mark">!</span><span>IMPOSTER<span class="brand-dot">!</span></span></a>
     <div class="top-status"><span class="status-dot"></span><span id="global-status">Ready to play</span></div>
-    <button class="icon-btn sound-on" id="sound-toggle" aria-label="Mute sounds" title="Sound on">Music</button>
+    <button class="icon-btn sound-on" id="sound-toggle" aria-label="Turn music off" title="Music on">Music ON</button>
   </header>
   <main id="app" class="app-shell">
     <section id="home" class="screen active">
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span> 3-6 PLAYERS / QUICK GAME</div>
+          <div class="eyebrow"><span class="eyebrow-line"></span> 3-10 PLAYERS / QUICK GAME</div>
           <h1>Find the<br><span>Imposter!</span></h1>
           <p class="hero-description">One sneaky player. One secret word. Can your crew spot the faker?</p>
           <div class="hero-actions"><button class="button primary" data-screen="create">Make a room <span>!</span></button><button class="button secondary" data-screen="join">Join game</button></div>
@@ -42,9 +43,9 @@
 
     <section id="create" class="screen"><div class="page-heading"><button class="back-button" data-screen="home">&lt; Home</button><div class="eyebrow">NEW GAME</div><h2>Pick your game!</h2><p>Quick setup. Share your code!</p></div>
       <div class="form-card"><div class="form-row"><label for="host-name">Your name</label><input id="host-name" maxlength="18" placeholder="Name" autocomplete="nickname"></div>
-        <div class="form-row"><label>Players <span class="hint">With you</span></label><div class="segmented" id="limit-options"><button data-limit="3">3</button><button data-limit="4" class="selected">4</button><button data-limit="5">5</button><button data-limit="6">6</button></div></div>
+        <div class="form-row"><label>Players <span class="hint">With you</span></label><div class="segmented" id="limit-options"><button data-limit="3">3</button><button data-limit="4" class="selected">4</button><button data-limit="5">5</button><button data-limit="6">6</button><button data-limit="7">7</button><button data-limit="8">8</button><button data-limit="9">9</button><button data-limit="10">10</button></div></div>
         <div class="form-row"><label for="category">Word pack</label><select id="category"><option value="all">Surprise me!</option></select></div>
-        <div class="form-row timers-row"><div><label for="clue-timer">Clue timer</label><select id="clue-timer"><option value="30">30 sec</option><option value="45" selected>45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></div><div><label for="vote-timer">Vote timer</label><select id="vote-timer"><option value="30">30 sec</option><option value="45" selected>45 sec</option><option value="60">60 sec</option><option value="90">90 sec</option></select></div></div>
+        <div class="form-row timers-row"><div><label for="clue-timer">Clue timer</label><select id="clue-timer"><option value="30" selected>30 sec</option></select></div><div><label for="vote-timer">Vote timer</label><select id="vote-timer"><option value="30" selected>30 sec</option></select></div></div>
         <button class="button primary full" id="create-room">Make room <span>!</span></button>
       </div>
     </section>
@@ -60,7 +61,7 @@
       <div class="lobby-footer"><div class="lobby-rules"><span><b id="lobby-category">Any pack</b></span><span>Clue <b id="lobby-clue-time">45s</b></span></div><button class="button primary" id="start-game" disabled>Start! <span>!</span></button></div><p class="form-note centered">Need 3 players to start.</p>
     </section>
 
-    <section id="game" class="screen"><div class="game-top"><div class="round-chip" id="phase-chip">ROUND 01</div><div class="room-mini">ROOM <b id="game-room-code">------</b></div><div class="timer-chip" id="game-timer"><b>--:--</b></div></div><div id="game-content"></div></section>
+    <section id="game" class="screen"><div class="game-top"><div class="round-chip" id="phase-chip">ROUND 01</div><div class="room-mini">ROOM <b id="game-room-code">------</b></div><div class="timer-chip" id="game-timer"><b>--:--</b></div><button class="end-game-button" id="end-game" hidden>End game</button></div><div id="game-content"></div></section>
   </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <!-- CC0 tap sound: https://commons.wikimedia.org/wiki/File:Touch_UI_Sound.ogg -->
