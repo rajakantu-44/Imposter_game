@@ -22,7 +22,8 @@ function buildNetwork(isHost){
     onGuestMessage:msg=>manager?.onGuestMessage(msg),
     onPeerChange:peers=>{manager?.peerConnectionChanged(peers);if(manager?.host)render(manager)},
     onGuestOpen:()=>{network.sendGuest({type:'hello',name:manager?.localName});$('#global-status').textContent='Connected';$('#join-connection-state').innerHTML='<span class="status-dot"></span> Joining...';},
-    onGuestClose:()=>{network?.resetGuest();$('#global-status').textContent='No connection';if(manager?.roomCode){setScreen('join');$('#join-connection-state').textContent='Connection lost';toast('Connection lost. Try again.')}},
+    onGuestClose:()=>{network?.resetGuest();if(network?.closed)return;$('#global-status').textContent='No connection';setScreen('join');$('#join-connection-state').textContent='Connection lost';toast('Connection lost. Try again.')},
+    onSignalStatus:message=>{$('#join-connection-state').textContent=message},
     onSignalError:message=>{$('#join-connection-state').textContent=message;toast(message)}
   });
   return network;
